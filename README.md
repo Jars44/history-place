@@ -10,6 +10,56 @@
 
 An engaging Android application that brings history to life through interactive pages, stunning visuals, and educational content about historical figures, places, and events.
 
+## Deskripsi
+
+History Page adalah aplikasi Android berbasis Java dan Kotlin yang menyajikan halaman-halaman bertema sejarah, tempat, dan tokoh sejarah. Proyek ini dikerjakan sebagai tugas sekolah untuk pembelajaran pengembangan aplikasi Android. Struktur kode mengikuti modul Gradle `:app` dengan activity dan layout XML sebagai komponen utamanya.
+
+## Isi Proyek
+
+- `MainActivity.java` — activity utama aplikasi.
+- Activity lanjutan: `FirstBuildActivity.java`, `Secondactivity.java`, `Thirdactivity.java`, `Fouractivity.java`, `Fiveactivity.java`, dan `Sixactivity.java`.
+- `halamanfajar.kt` — activity halaman Fajar, ditulis dalam Kotlin.
+- Layout halaman di `app/src/main/res/layout/`, yaitu `halamanfajar.xml`, `halamanjavas.xml`, `halamanmufid.xml`, `halamanrifqi.xml`, dan `halamazidan.xml`, selain layout utama `activity_main.xml`.
+- Resource pendukung di `app/src/main/res/` (`drawable/`, `anim/`, `font/`, `values/`, dan folder mipmap).
+- Test contoh: `ExampleUnitTest.kt` dan `ExampleInstrumentedTest.kt`.
+
+## Struktur Proyek
+
+```text
+history-place/
+├── app/                  # Modul aplikasi Android (:app)
+│   ├── build.gradle.kts  # Konfigurasi build modul app
+│   └── src/main/         # Source Java/Kotlin dan resource/res
+├── gradle/wrapper/       # Gradle wrapper (jar + properties)
+├── build.gradle.kts      # Konfigurasi build proyek
+├── settings.gradle.kts   # Nama proyek dan include modul :app
+├── gradle.properties     # Properti Gradle proyek
+├── gradlew               # Gradle wrapper untuk Linux/macOS
+├── gradlew.bat           # Gradle wrapper untuk Windows
+├── .github/              # Template pull request
+├── .gitignore            # File yang diabaikan Git
+├── .idea/                # Konfigurasi IDE Android Studio
+├── CODE_OF_CONDUCT.md    # Kode etik kontributor
+├── CONTRIBUTING.md       # Panduan kontribusi
+├── LICENSE               # Lisensi MIT
+├── SECURITY.md           # Kebijakan keamanan
+└── README.md             # Dokumentasi ini
+```
+
+## Cara Menjalankan
+
+Prasyarat: Android SDK dan JDK yang terpasang. Proyek ini dapat dibangun dengan Gradle wrapper yang sudah ada di repo, atau dibuka di Android Studio.
+
+```bash
+./gradlew assembleDebug
+```
+
+Perintah di atas menjalankan build debug menggunakan wrapper (`gradlew`) yang terdapat di root repo.
+
+## Lisensi
+
+Proyek ini dilisensikan di bawah MIT License. Lihat file [LICENSE](LICENSE) untuk teks lengkapnya.
+
 ## Features
 
 - **Interactive Historical Pages**: Explore dedicated pages for various historical topics including:
