@@ -1,27 +1,35 @@
+# History Page
+
 > **Repo Tugas Sekolah**
 >
 > Repo ini dibuat untuk keperluan tugas sekolah dan dikelola terutama untuk coursework/pembelajaran, bukan untuk penggunaan produksi.
-
-# History Page
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Android](https://img.shields.io/badge/Android-5.0+-green.svg)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-1.5+-blue.svg)](https://kotlinlang.org)
 
-An engaging Android application that brings history to life through interactive pages, stunning visuals, and educational content about historical figures, places, and events.
-
 ## Deskripsi
 
-History Page adalah aplikasi Android berbasis Java dan Kotlin yang menyajikan halaman-halaman bertema sejarah, tempat, dan tokoh sejarah. Proyek ini dikerjakan sebagai tugas sekolah untuk pembelajaran pengembangan aplikasi Android. Struktur kode mengikuti modul Gradle `:app` dengan activity dan layout XML sebagai komponen utamanya.
+History Page adalah aplikasi Android untuk tugas sekolah yang dibuat dengan Java dan Kotlin. Aplikasi ini menyajikan halaman tentang tokoh, tempat, dan peristiwa sejarah dalam beberapa activity. Tiap halaman memakai layout XML dan resource Android di modul `:app`, dengan gambar dan teks yang dapat diketuk untuk membuka informasi yang lebih detail.
 
 ## Isi Proyek
 
-- `MainActivity.java` — activity utama aplikasi.
-- Activity lanjutan: `FirstBuildActivity.java`, `Secondactivity.java`, `Thirdactivity.java`, `Fouractivity.java`, `Fiveactivity.java`, dan `Sixactivity.java`.
-- `halamanfajar.kt` — activity halaman Fajar, ditulis dalam Kotlin.
-- Layout halaman di `app/src/main/res/layout/`, yaitu `halamanfajar.xml`, `halamanjavas.xml`, `halamanmufid.xml`, `halamanrifqi.xml`, dan `halamazidan.xml`, selain layout utama `activity_main.xml`.
-- Resource pendukung di `app/src/main/res/` (`drawable/`, `anim/`, `font/`, `values/`, dan folder mipmap).
-- Test contoh: `ExampleUnitTest.kt` dan `ExampleInstrumentedTest.kt`.
+- `app/build.gradle.kts`: konfigurasi build modul aplikasi dengan arsitektur MVVM.
+- `app/src/main/AndroidManifest.xml`: manifest aplikasi.
+- `app/src/main/java/com/example/history_page/MainActivity.java`: activity utama yang membuka aplikasi dan menghubungkan pengguna ke halaman berikutnya lewat tombol navigasi.
+- `app/src/main/java/com/example/history_page/FirstBuildActivity.java`: activity lanjutan setelah halaman utama.
+- `app/src/main/java/com/example/history_page/Secondactivity.java`, `app/src/main/java/com/example/history_page/Thirdactivity.java`, `app/src/main/java/com/example/history_page/Fouractivity.java`, `app/src/main/java/com/example/history_page/Fiveactivity.java`, dan `app/src/main/java/com/example/history_page/Sixactivity.java`: activity halaman lanjutan berikutnya, termasuk tombol untuk berpindah ke halaman berikutnya atau sebelumnya.
+- `app/src/main/java/com/example/history_page/halamanfajar.kt`: activity halaman Fajar yang ditulis dalam Kotlin.
+- `app/src/main/res/layout/activity_main.xml`: layout halaman utama.
+- `app/src/main/res/layout/halamanfajar.xml`, `app/src/main/res/layout/halamanjavas.xml`, `app/src/main/res/layout/halamanmufid.xml`, `app/src/main/res/layout/halamanrifqi.xml`, dan `app/src/main/res/layout/halamazidan.xml`: layout XML untuk halaman Fajar, Javas, Mufid, Rifqi, dan Zidan, memakai ConstraintLayout.
+- `app/src/main/res/drawable/`: gambar, ilustrasi, dan latar bertema yang dipakai di halaman aplikasi.
+- `app/src/main/res/anim/`: animasi transisi antar bagian aplikasi.
+- `app/src/main/res/values/`: string, warna, dan tema aplikasi.
+- `app/src/main/res/`: folder mipmap dengan beberapa tingkat kepadatan, dari mdpi sampai xxxhdpi, untuk menyesuaikan ikon dengan berbagai ukuran layar.
+- `app/src/test/java/com/example/history_page/ExampleUnitTest.kt`: test unit contoh.
+- `app/src/androidTest/java/com/example/history_page/ExampleInstrumentedTest.kt`: test instrumentasi contoh.
+- `settings.gradle.kts`: nama proyek `history-page` dan modul `:app` yang disertakan dalam build.
+- `CONTRIBUTING.md`: panduan kontribusi dengan perintah `git checkout -b feature/amazing-feature`, `git commit -m 'Add amazing feature'`, dan `git push origin feature/amazing-feature`, serta panduan untuk mengikuti standar kode Kotlin, menambahkan test pada fitur baru, memperbarui dokumentasi bila perlu, dan menjaga kompatibilitas dengan API level minimum, dengan repo yang dikelola memakai Git.
 
 ## Struktur Proyek
 
@@ -29,8 +37,16 @@ History Page adalah aplikasi Android berbasis Java dan Kotlin yang menyajikan ha
 history-place/
 ├── app/                  # Modul aplikasi Android (:app)
 │   ├── build.gradle.kts  # Konfigurasi build modul app
-│   └── src/main/         # Source Java/Kotlin dan resource/res
-├── gradle/wrapper/       # Gradle wrapper (jar + properties)
+│   └── src/
+│       └── main/
+│           ├── AndroidManifest.xml
+│           ├── java/com/example/history_page/
+│           └── res/
+│               ├── drawable/
+│               ├── layout/
+│               └── values/
+├── gradle/               # Folder wrapper Gradle
+│   └── wrapper/          # Gradle wrapper (jar + properties)
 ├── build.gradle.kts      # Konfigurasi build proyek
 ├── settings.gradle.kts   # Nama proyek dan include modul :app
 ├── gradle.properties     # Properti Gradle proyek
@@ -48,135 +64,20 @@ history-place/
 
 ## Cara Menjalankan
 
-Prasyarat: Android SDK dan JDK yang terpasang. Proyek ini dapat dibangun dengan Gradle wrapper yang sudah ada di repo, atau dibuka di Android Studio.
+Prasyarat: [Android Studio](https://developer.android.com/studio) versi Arctic Fox atau lebih baru dan dapat membuka proyek ini, JDK 8 atau lebih tinggi, Android SDK dengan versi minimum API 21 (Android 5.0 Lollipop) dan target API 34 (Android 14), Kotlin 1.5+, dan Gradle 7.0+.
 
 ```bash
+git clone https://github.com/Jars44/history-place.git
+cd history-place
 ./gradlew assembleDebug
 ```
 
-Perintah di atas menjalankan build debug menggunakan wrapper (`gradlew`) yang terdapat di root repo.
+Setelah repo terkloning, jalankan Android Studio, pilih "Open an existing Android Studio project", lalu masuk ke folder hasil kloning dan pilih folder itu. Android Studio akan menyinkronkan proyek dengan Gradle secara otomatis, jadi tunggu sampai sinkronisasi selesai. Untuk menjalankan aplikasi, hubungkan perangkat Android atau jalankan emulator, lalu klik tombol "Run" di Android Studio (ikon putar berwarna hijau).
+
+## Tangkapan Layar
+
+Belum ada tangkapan layar yang ditambahkan. Bagian ini akan diisi tangkapan layar aplikasi saat digunakan nanti.
 
 ## Lisensi
 
-Proyek ini dilisensikan di bawah MIT License. Lihat file [LICENSE](LICENSE) untuk teks lengkapnya.
-
-## Features
-
-- **Interactive Historical Pages**: Explore dedicated pages for various historical topics including:
-
-  - Fajar's Page
-  - Javas's Page
-  - Mufid's Page
-  - Rifqi's Page
-  - Zidan's Page
-  - Additional historical sections
-
-- **Rich Visual Content**: High-quality images, illustrations, and themed backgrounds
-- **Smooth Navigation**: Intuitive navigation between sections with animated transitions
-- **Responsive Design**: Optimized for different screen sizes and orientations
-- **Educational Content**: Informative text and descriptions for each historical topic
-
-## Screenshots
-
-Coming soon - Add screenshots of the app in action
-
-## Installation
-
-### Prerequisites
-
-- [Android Studio](https://developer.android.com/studio) (Arctic Fox or later)
-- JDK 8 or higher
-- Android SDK API 21+ (Android 5.0 Lollipop)
-
-### Steps
-
-1. **Clone the repository**:
-
-   ```bash
-   git clone https://github.com/Jars44/history-place.git
-   cd history-place
-   ```
-
-2. **Open in Android Studio**:
-
-   - Launch Android Studio
-   - Select "Open an existing Android Studio project"
-   - Navigate to the cloned directory and select it
-
-3. **Sync Project**:
-
-   - Android Studio will automatically sync the project with Gradle
-   - Wait for the sync to complete
-
-4. **Build and Run**:
-   - Connect an Android device or start an emulator
-   - Click the "Run" button (green play icon) in Android Studio
-
-## Requirements
-
-- **Minimum Android Version**: API 21 (Android 5.0 Lollipop)
-- **Target Android Version**: API 34 (Android 14)
-- **Kotlin Version**: 1.5+
-- **Gradle Version**: 7.0+
-
-## Usage
-
-1. Launch the History Page app on your Android device
-2. Browse through different historical sections using the navigation buttons
-3. Tap on images and text to explore detailed information
-4. Use the next/previous buttons to navigate between pages
-5. Enjoy learning about various historical topics interactively
-
-## Project Structure
-
-```bash
-history-place/
-├── app/
-│   ├── build.gradle.kts          # App-level build configuration
-│   └── src/main/
-│       ├── AndroidManifest.xml   # App manifest
-│       ├── java/com/example/history_page/
-│       │   ├── MainActivity.kt   # Main activity
-│       │   ├── FirstBuildActivity.java
-│       │   ├── Secondactivity.java
-│       │   └── ...               # Other activities
-│       └── res/
-│           ├── drawable/         # Images and icons
-│           ├── layout/           # XML layout files
-│           ├── values/           # Strings, colors, themes
-│           └── ...
-├── gradle/
-│   └── wrapper/                  # Gradle wrapper
-├── build.gradle.kts              # Project-level build
-└── settings.gradle.kts           # Project settings
-```
-
-## Technologies Used
-
-- **Language**: Kotlin & Java
-- **Framework**: Android SDK
-- **Build Tool**: Gradle
-- **Architecture**: MVVM (Model-View-ViewModel)
-- **UI**: XML Layouts with ConstraintLayout
-- **Version Control**: Git
-
-## Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-### Guidelines
-
-- Follow Kotlin coding standards
-- Add tests for new features
-- Update documentation as needed
-- Ensure compatibility with minimum API level
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Lisensi proyek ini adalah MIT. Baca berkas [LICENSE](LICENSE) untuk isi lengkapnya.
